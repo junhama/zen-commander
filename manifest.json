@@ -1,0 +1,67 @@
+{
+  "name": "ZEN COMMANDER",
+  "short_name": "Zen Commander",
+  "description": "Patapon風ミニマルリズムタクティカルゲーム - ビートに合わせて部隊を指揮せよ",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0f23",
+  "theme_color": "#00d4aa",
+  "orientation": "landscape",
+  "scope": "/",
+  "lang": "ja",
+  "categories": ["games", "entertainment", "action"],
+  "icons": [
+    {
+      "src": "icons/icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "icons/icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "icons/icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "icons/icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "icons/icon-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "ゲームを開始",
+      "short_name": "play",
+      "description": "すぐにゲームを開始",
+      "url": "/?action=play"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

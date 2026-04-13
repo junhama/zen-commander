@@ -1,0 +1,10 @@
+{
+  "app_name": "zen-commander",
+  "version": "V1",
+  "current_stage": "5_ready_to_publish",
+  "created_at": "2026-04-09T18:03:00+09:00",
+  "last_updated": "2026-04-10T05:45:00+09:00",
+  "monetize_type": "donation",
+  "platform": "pwa",
+  "category": "game-action"
+}

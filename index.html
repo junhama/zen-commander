@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="ZEN COMMANDER - Patapon風ミニマルリズムタクティカルゲーム。ビートに合わせて部隊を指揮しよう！">
+  <meta name="theme-color" content="#0f0f23">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Zen Commander">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  
+  <!-- Security -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <!-- Icons & PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+  <link rel="mask-icon" href="favicon.svg" color="#00d4aa">
+  
+  <!-- Preconnect & Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <title>ZEN COMMANDER - リズムタクティカルゲーム</title>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Skip to content for accessibility -->
+  <a href="#game-content" class="visually-hidden">ゲームコンテンツへスキップ</a>
+  
+  <div id="game-container" role="main">
+    <!-- Rhythm Effects -->
+    <div id="rhythm-circles" role="region" aria-label="リズムインジケーター">
+      <div class="circle" id="c1" aria-label="ビート1"></div>
+      <div class="circle" id="c2" aria-label="ビート2"></div>
+      <div class="circle" id="c3" aria-label="ビート3"></div>
+      <div class="circle" id="c4" aria-label="ビート4"></div>
+    </div>
+    
+    <!-- Input Pattern Display -->
+    <div id="input-pattern" role="region" aria-label="入力パターン" aria-live="polite">
+      <div class="input-icon" data-index="0" aria-label="入力1"></div>
+      <div class="input-icon" data-index="1" aria-label="入力2"></div>
+      <div class="input-icon" data-index="2" aria-label="入力3"></div>
+      <div class="input-icon" data-index="3" aria-label="入力4"></div>
+    </div>
+    
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas" role="img" aria-label="ゲームエリア"></canvas>
+    
+    <!-- Command Hints -->
+    <div id="command-hints" role="region" aria-label="コマンド一覧">
+      <div class="hint" data-command="attack" tabindex="0" role="button" aria-label="進撃コマンド">
+        <span aria-hidden="true">○○○○</span> 進撃
+      </div>
+      <div class="hint" data-command="defend" tabindex="0" role="button" aria-label="防御コマンド">
+        <span aria-hidden="true">△△△△</span> 防御
+      </div>
+      <div class="hint" data-command="special" tabindex="0" role="button" aria-label="必殺コマンド">
+        <span aria-hidden="true">○○△△</span> 必殺
+      </div>
+    </div>
+    
+    <!-- Score Display -->
+    <div id="score-display" role="region" aria-label="スコア">
+      <span id="accuracy" aria-live="polite">
+        <span class="visually-hidden">精度:</span> <span aria-hidden="true">精度:</span> <span id="accuracy-value">100%</span>
+      </span>
+      <span id="combo" aria-live="polite">
+        <span class="visually-hidden">コンボ:</span> <span aria-hidden="true">コンボ:</span> <span id="combo-value">0</span>
+      </span>
+    </div>
+    
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <h1 id="start-title">ZEN COMMANDER</h1>
+      <p>ビートに合わせて部隊を指揮せよ</p>
+      <p class="commands" aria-label="操作方法">
+        <span aria-hidden="true">○</span> タップ / <span aria-hidden="true">△</span> 長押し
+      </p>
+      <button id="start-btn" type="button" aria-label="ゲームを開始する">開始</button>
+      <p class="game-instruction">タップまたはスペースキーでリズム入力</p>
+    </div>
+    
+    <!-- Result Screen -->
+    <div id="result-screen" class="screen" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <h2 id="result-title">攻略完了</h2>
+      <p><span class="visually-hidden">精度:</span> 精度: <span id="final-accuracy">0%</span></p>
+      <p><span class="visually-hidden">スコア:</span> スコア: <span id="final-score">0</span></p>
+      <div role="group" aria-label="アクションボタン">
+        <button id="retry-btn" type="button" aria-label="もう一度挑戦する">再挑戦</button>
+        <button id="share-btn" type="button" aria-label="スコアをSNSでシェアする">SNSシェア</button>
+      </div>
+    </div>
+    
+    <!-- Donation -->
+    <section id="donation" role="complementary" aria-label="応援・サポート">
+      <p class="donation-text">楽しんでいただけましたか？</p>
+      <a href="https://www.buymeacoffee.com/" target="_blank" rel="noopener noreferrer" class="bmc-btn" aria-label="Buy Me a Coffeeで応援する">
+        <span class="icon" aria-hidden="true">☕</span>
+        応援する
+      </a>
+      <p class="donation-text" style="font-size: 0.8rem; margin-top: 8px; opacity: 0.6;">
+        Ko-fi: @zen-commander でも受付中
+      </p>
+    </section>
+  </div>
+  
+  <script>
+    // Register Service Worker for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js')
+          .then((registration) => {
+            console.log('Zen Commander SW registered:', registration.scope);
+          })
+          .catch((error) => {
+            console.log('Zen Commander SW registration failed:', error);
+          });
+      });
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
